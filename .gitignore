@@ -16,3 +16,4 @@ __pycache__/
 # Dataset and generated files (keep local unless permission is granted)
 data/crop_data.csv
 data/processed/
+AgriPak-Low-Yield-Prediction/

@@ -6,7 +6,7 @@ This project was developed as part of the Machine Learning Internship task for A
 
 The objective is to build a machine learning model that predicts whether agricultural conditions are associated with low-yield risk.
 
-The project uses a Logistic Regression model as a baseline and performs a feature-correlation check to identify possible data leakage.
+In Week 1, Logistic Regression was developed as a baseline model. In Week 2, five machine learning models were compared using Stratified 5-Fold Cross-Validation to select a suitable project model.
 
 ## 2. Dataset Information
 
@@ -56,7 +56,9 @@ The dataset was divided using:
 
 Stratification maintains the target-class proportions in both datasets.
 
-## 5. Baseline Model: Logistic Regression
+The same training and testing datasets were used in Week 1 and Week 2 to ensure a fair model comparison.
+
+## 5. Week 1: Baseline Model – Logistic Regression
 
 Logistic Regression was selected as the baseline classification model.
 
@@ -78,7 +80,7 @@ Logistic Regression was selected as the baseline classification model.
 
 The model achieved 91.87% accuracy on the test dataset.
 
-## 6. Data Leakage Sanity Check
+## 6. Week 1: Data Leakage Sanity Check
 
 A correlation check was performed between the encoded input features and the target variable.
 
@@ -104,7 +106,95 @@ No feature was flagged by this correlation-based check.
 
 However, this does not guarantee that the dataset is completely free from leakage. Features should also be checked to confirm that they would genuinely be available at the time a prediction is made, particularly `days_to_harvest`.
 
-## 7. Project Structure
+## 7. Week 2: Model Comparison Using Cross-Validation
+
+The objective of Week 2 was to improve the baseline model by comparing multiple machine learning algorithms using Stratified 5-Fold Cross-Validation.
+
+Five classification models were evaluated:
+
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. Gradient Boosting
+5. Linear Support Vector Machine (SVM)
+
+### Cross-Validation Results
+
+Stratified 5-Fold Cross-Validation was performed on the training dataset.
+
+The mean and standard deviation were calculated for accuracy, precision, recall, and F1-score.
+
+| Model | CV Accuracy (Mean ± Std) | CV Precision (Mean ± Std) | CV Recall (Mean ± Std) | CV F1 (Mean ± Std) |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 92.08% ± 0.25% | 89.35% ± 0.33% | 87.85% ± 0.73% | 88.59% ± 0.39% |
+| Decision Tree | 88.25% ± 0.42% | 82.94% ± 0.43% | 83.63% ± 1.19% | 83.28% ± 0.68% |
+| Random Forest | 91.46% ± 0.27% | 89.12% ± 0.27% | 86.13% ± 0.89% | 87.59% ± 0.46% |
+| Gradient Boosting | 91.93% ± 0.24% | 88.86% ± 0.62% | 87.99% ± 0.70% | 88.42% ± 0.34% |
+| Linear SVM | 92.10% ± 0.26% | 89.48% ± 0.35% | 87.74% ± 0.75% | 88.60% ± 0.41% |
+
+### Test Set Results
+
+All five models were also evaluated using the same untouched test dataset.
+
+| Model | Test Accuracy | Test Precision | Test Recall | Test F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 91.87% | 88.84% | 87.80% | 88.32% |
+| Decision Tree | 88.14% | 82.45% | 84.00% | 83.22% |
+| Random Forest | 91.60% | 89.23% | 86.43% | 87.81% |
+| Gradient Boosting | 91.83% | 88.72% | 87.83% | 88.27% |
+| Linear SVM | 91.94% | 89.09% | 87.71% | 88.40% |
+
+### Comparison of Cross-Validation and Test Results
+
+The cross-validation and test scores were very close for all five models.
+
+For example, Gradient Boosting achieved an average cross-validation F1-score of 88.42% and a test F1-score of 88.27%.
+
+No major disagreement was observed between the cross-validation and test results. This indicates that the models performed consistently across the training folds and the held-out test dataset.
+
+### Selected Project Model: Gradient Boosting
+
+Gradient Boosting was selected as the project model because it achieved the highest recall among the five models.
+
+Its performance was:
+
+| Metric | Cross-Validation | Test Set |
+|---|---:|---:|
+| Accuracy | 91.93% | 91.83% |
+| Precision | 88.86% | 88.72% |
+| Recall | 87.99% | 87.83% |
+| F1-Score | 88.42% | 88.27% |
+
+### Reason for Model Selection
+
+In low-yield risk prediction, recall is particularly important because missing a field that actually has low-yield risk could prevent farmers from taking timely action.
+
+- A false negative occurs when the model predicts no risk for a field that actually has low-yield risk.
+- A false positive occurs when the model predicts low-yield risk for a field that does not actually have low-yield risk.
+
+Assuming that missing high-risk fields is more costly than conducting some unnecessary inspections, recall was given priority while also considering precision and F1-score.
+
+Gradient Boosting achieved 87.83% test recall and an 88.27% test F1-score, making it a reasonable choice for the project.
+
+### Saved Model and Results
+
+The selected Gradient Boosting pipeline was trained using the complete training dataset and saved as:
+
+`models/gradient_boosting_model.joblib`
+
+The full comparison results are saved in:
+
+`results/model_comparison.csv`
+
+The model comparison script is:
+
+`src/compare_models.py`
+
+The selected model training script is:
+
+`src/save_selected_model.py`
+
+## 8. Project Structure
 
 ```text
 AgriPak-Low-Yield-Prediction/
@@ -113,9 +203,17 @@ AgriPak-Low-Yield-Prediction/
 │   ├── crop_data.csv
 │   └── processed/
 │
+├── models/
+│   └── gradient_boosting_model.joblib
+│
+├── results/
+│   └── model_comparison.csv
+│
 ├── src/
 │   ├── train.py
-│   └── leakage_check.py
+│   ├── leakage_check.py
+│   ├── compare_models.py
+│   └── save_selected_model.py
 │
 ├── notebooks/
 │
@@ -125,9 +223,9 @@ AgriPak-Low-Yield-Prediction/
 └── .gitignore
 ```
 
-The dataset and generated outputs are stored locally and excluded from the public repository.
+The original dataset and intermediate processed files are stored locally and excluded from the public repository. The selected model and model comparison results are included in the repository.
 
-## 8. How to Run the Project
+## 9. How to Run the Project
 
 ### Step 1: Clone the repository
 
@@ -155,7 +253,7 @@ Place the provided dataset inside the `data/` folder with the filename:
 
 `crop_data.csv`
 
-### Step 5: Run the training script
+### Step 5: Run the baseline training script
 
 ```bash
 python src/train.py
@@ -167,8 +265,22 @@ python src/train.py
 python src/leakage_check.py
 ```
 
-## 9. Conclusion
+### Step 7: Compare five machine learning models
 
-The Logistic Regression baseline achieved 91.87% accuracy, with an F1-score of 88.32%.
+```bash
+python src/compare_models.py
+```
 
-The correlation-based leakage check did not identify any feature with an absolute correlation greater than 0.90. Further checks of feature availability at prediction time are still important before considering the model reliable for real-world use.
+### Step 8: Train and save the selected model
+
+```bash
+python src/save_selected_model.py
+```
+
+## 10. Conclusion
+
+In Week 1, Logistic Regression was developed as the baseline model and achieved 91.87% test accuracy with an F1-score of 88.32%.
+
+In Week 2, five machine learning models were compared using Stratified 5-Fold Cross-Validation. Gradient Boosting was selected as the project model because it achieved the highest recall of 87.99% during cross-validation and 87.83% on the test dataset.
+
+The comparison showed consistent performance between cross-validation and test results. The selected model and complete comparison results have been saved for future project development.
