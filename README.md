@@ -284,3 +284,7 @@ In Week 1, Logistic Regression was developed as the baseline model and achieved 
 In Week 2, five machine learning models were compared using Stratified 5-Fold Cross-Validation. Gradient Boosting was selected as the project model because it achieved the highest recall of 87.99% during cross-validation and 87.83% on the test dataset.
 
 The comparison showed consistent performance between cross-validation and test results. The selected model and complete comparison results have been saved for future project development.
+
+### Week 2 Submission Summary
+
+I completed Week 2 of the AgriPak Farms Machine Learning Internship by comparing five machine learning models using Stratified 5-Fold Cross-Validation. I selected Gradient Boosting because it achieved the highest recall of 87.99% in cross-validation and 87.83% on the test dataset, with 91.83% test accuracy and an 88.27% F1-score. The complete comparison results and saved model are available in this GitHub repository.
