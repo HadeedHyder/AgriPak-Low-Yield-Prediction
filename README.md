@@ -230,7 +230,7 @@ The original dataset and intermediate processed files are stored locally and exc
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone https://github.com/HadeedHyder/AgriPak-Low-Yield-Prediction.git
 cd AgriPak-Low-Yield-Prediction
 ```
 

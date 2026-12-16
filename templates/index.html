@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPak | Energy Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        nav {
+            background: #123d2b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 520px;
+            padding: 100px 10%;
+            background: linear-gradient(120deg, #123d2b, #28734c);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 14px 25px;
+            margin-right: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: white;
+            color: #123d2b;
+        }
+
+        .secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #28734c;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #123d2b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>AgriPak Energy</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Smart Energy Consumption Prediction</h1>
+
+        <p>
+            Explore industrial energy consumption patterns and predict
+            electricity usage using Machine Learning. This project applies
+            data analysis, Random Forest Regression and dimensionality
+            reduction to understand energy consumption in the steel industry.
+        </p>
+
+        <div class="buttons">
+            <a href="/dashboard" class="primary">Explore Dashboard</a>
+            <a href="/predict" class="secondary">Predict Energy Usage</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Project Features</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Data Analysis</h3>
+                <p>Explore industrial energy consumption patterns through interactive visualizations.</p>
+            </div>
+
+            <div class="card">
+                <h3>Machine Learning</h3>
+                <p>Use a trained Random Forest model to estimate energy consumption.</p>
+            </div>
+
+            <div class="card">
+                <h3>PCA Analysis</h3>
+                <p>Study dimensionality reduction and its impact on prediction performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        AgriPak Energy Prediction | Machine Learning Project | 2026
+    </footer>
+
+</body>
+</html>

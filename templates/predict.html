@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Prediction | AgriPak</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        nav {
+            background: #123d2b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .header {
+            background: #28734c;
+            color: white;
+            padding: 40px 8%;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .form-box h2 {
+            color: #28734c;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        button {
+            background: #28734c;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            margin-top: 25px;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #123d2b;
+        }
+
+        .result {
+            background: #e4f5e9;
+            border-left: 5px solid #28734c;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 6px;
+        }
+
+        .result h2 {
+            color: #123d2b;
+            margin-bottom: 10px;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #a32222;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #123d2b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>AgriPak Energy</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1>Energy Consumption Prediction</h1>
+        <p>Enter industrial operating conditions to estimate energy usage using the trained Random Forest model.</p>
+    </section>
+
+    <div class="container">
+        <div class="form-box">
+
+            <h2>Enter Input Features</h2>
+
+            <form method="POST" action="/predict">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Lagging Reactive Power (kVarh)</label>
+                        <input type="number" step="any" name="lagging_reactive" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Leading Reactive Power (kVarh)</label>
+                        <input type="number" step="any" name="leading_reactive" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Lagging Power Factor</label>
+                        <input type="number" step="any" min="0" max="100" name="lagging_pf" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Leading Power Factor</label>
+                        <input type="number" step="any" min="0" max="100" name="leading_pf" required>
+                    </div>
+
+                    <div class="field">
+                        <label>NSM (Seconds from Midnight)</label>
+                        <input type="number" min="0" max="86399" name="nsm" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Load Type</label>
+                        <select name="load_type" required>
+                            <option value="Light_Load">Light Load</option>
+                            <option value="Medium_Load">Medium Load</option>
+                            <option value="Maximum_Load">Maximum Load</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Hour</label>
+                        <input type="number" min="0" max="23" name="hour" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Day of Week</label>
+                        <select name="day_of_week" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Month</label>
+                        <input type="number" min="1" max="12" name="month" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Weekend?</label>
+                        <select name="is_weekend" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Power Factor Ratio</label>
+                        <input type="number" step="any" name="power_factor_ratio" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">Predict Energy Consumption</button>
+
+            </form>
+
+            {% if prediction is not none %}
+            <div class="result">
+                <h2>Prediction Result</h2>
+                <p>Estimated Energy Consumption:</p>
+                <h2>{{ "%.4f"|format(prediction) }} kWh</h2>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <footer>
+        AgriPak Energy Prediction | Machine Learning Project | 2026
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Dashboard | AgriPak</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        nav {
+            background: #123d2b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .header {
+            background: #28734c;
+            color: white;
+            padding: 45px 8%;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            line-height: 1.6;
+        }
+
+        .container {
+            padding: 40px 8%;
+        }
+
+        .chart {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .chart h2 {
+            color: #28734c;
+            margin-bottom: 20px;
+        }
+
+        .chart img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: #123d2b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>AgriPak Energy</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1>Energy Consumption Dashboard</h1>
+        <p>Explore energy consumption patterns in the steel industry using data visualizations.</p>
+    </section>
+
+    <div class="container">
+
+        <div class="chart">
+            <h2>1. Average Energy Consumption by Hour</h2>
+            <img src="{{ url_for('static', filename='energy_by_hour.png') }}"
+                 alt="Energy consumption by hour">
+        </div>
+
+        <div class="chart">
+            <h2>2. Average Energy Consumption by Load Type</h2>
+            <img src="{{ url_for('static', filename='energy_by_load.png') }}"
+                 alt="Energy consumption by load type">
+        </div>
+
+        <div class="chart">
+            <h2>3. Feature Correlation Heatmap</h2>
+            <img src="{{ url_for('static', filename='correlation_heatmap.png') }}"
+                 alt="Feature correlation heatmap">
+        </div>
+
+    </div>
+
+    <footer>
+        AgriPak Energy Prediction | Machine Learning Project | 2026
+    </footer>
+
+</body>
+</html>
