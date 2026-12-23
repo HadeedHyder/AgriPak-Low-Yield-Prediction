@@ -6,3 +6,4 @@ flask
 matplotlib
 seaborn
 gunicorn
+scipy

@@ -288,3 +288,64 @@ The comparison showed consistent performance between cross-validation and test r
 ### Week 2 Submission Summary
 
 I completed Week 2 of the AgriPak Farms Machine Learning Internship by comparing five machine learning models using Stratified 5-Fold Cross-Validation. I selected Gradient Boosting because it achieved the highest recall of 87.99% in cross-validation and 87.83% on the test dataset, with 91.83% test accuracy and an 88.27% F1-score. The complete comparison results and saved model are available in this GitHub repository.
+---
+
+## 11. Week 4: Unsupervised Learning & Customer Segmentation
+
+### Project Overview
+
+In Week 4, I performed customer segmentation using unsupervised machine learning techniques on the Credit Card Dataset for Clustering.
+
+The dataset contains 8,950 customer records and 18 original columns. After removing the customer ID, 17 numerical features were used for clustering.
+
+### Data Preprocessing
+
+- Loaded and explored the credit card dataset.
+- Removed the `CUST_ID` column because it is an identifier, not a behavioural feature.
+- Handled missing values in `CREDIT_LIMIT` and `MINIMUM_PAYMENTS` using median imputation.
+- Applied `StandardScaler` to standardize numerical features.
+
+### K-Means Clustering
+
+- Tested K-Means clustering for values of k from 2 to 10.
+- Used the Elbow Method and Silhouette Scores to evaluate the number of clusters.
+- Selected **3 clusters** because k=3 achieved the highest Silhouette Score of 0.2510.
+- Analyzed cluster profiles using feature averages and a heatmap.
+
+### Customer Segments
+
+The three clusters revealed different customer behaviours:
+
+| Cluster | Customers | Interpretation |
+|---|---:|---|
+| 0 | 1,275 | High-spending and frequent purchasers |
+| 1 | 6,114 | Low-spending and less active customers |
+| 2 | 1,561 | Customers with high cash advance usage |
+
+### Hierarchical Clustering
+
+Applied Agglomerative Hierarchical Clustering using Ward linkage on a random sample of 300 customers.
+
+Created a dendrogram to visualize customer group relationships and compared hierarchical clustering results with K-Means using a cross-tabulation.
+
+### Key Learning and Business Value
+
+This task demonstrated how unsupervised learning can discover customer behaviour patterns without predefined labels.
+
+The identified segments can support:
+- Loyalty rewards for frequent and high-spending customers.
+- Targeted promotions for less active customers.
+- Monitoring and understanding cash advance usage.
+- More personalized customer services.
+
+### Notebook
+
+The complete implementation, visualizations, cluster analysis, and algorithm comparison are available in:
+
+`notebooks/week4_clustering.ipynb`
+
+### Dataset
+
+Credit Card Dataset for Clustering:
+
+https://www.kaggle.com/datasets/arjunbhasin2013/ccdata

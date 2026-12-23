@@ -21,6 +21,9 @@ AgriPak-Low-Yield-Prediction/
 # Large original model - use compressed version for deployment
 models/steel_baseline_model.joblib
 
+# Temporary Python files
+*.pyc
+
 # Large PCA models - results and plots are included instead
 models/steel_pca_3_model.joblib
 models/steel_pca_95_model.joblib
